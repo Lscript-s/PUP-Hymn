@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUP Hymn</title>
+    <link rel="icon" type="image/png" href="https://www.pup.edu.ph/about/images/PUPLogo.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #6d0202;
+            color: white;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .header img {
+            height: 60px;
+        }
+        .content {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .lyrics-container {
+            border: 2px solid black;
+            height: 50vh;
+            width: 60%;
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            overflow-y: auto;
+        }
+        /* Class to bold the active lyric */
+        .active-lyric {
+            font-weight: bold;
+        }
+        audio {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+        audio::-webkit-media-controls-panel {
+            background-color: #6d0202;
+            color: white;
+        }
+        audio::-webkit-media-controls-play-button,
+        audio::-webkit-media-controls-volume-slider,
+        audio::-webkit-media-controls-mute-button,
+        audio::-webkit-media-controls-timeline,
+        audio::-webkit-media-controls-current-time-display,
+        audio::-webkit-media-controls-time-remaining-display,
+        audio::-webkit-media-controls-options-button{
+            filter: invert(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://www.pup.edu.ph/about/images/PUPLogo.png" alt="PUP Logo">
+        <h1>Polytechnic University of the Philippines Hymn</h1>
+    </div>
+    <div class="content">
+        <div class="lyrics-container">
+        </div>
+        
+        <audio id="hymn" controls>
+            <source src="hymn.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    <center>
+        <p>Web Development Activity by Lancelot Gultiano</p>
+    </center>
+  
+    <script>
+        const hymn = document.getElementById('hymn');
+        const lyricsContainer = document.querySelector('.lyrics-container');
+        const lyrics = [
+            { time: 0.00, line: "..." },
+            { time: 12.5, line: "Sintang Paaralan" },
+            { time: 15, line: "Tanglaw ka ng bayan" },
+            { time: 18.5, line: "Pandayan ng isip ng kabataan" },
+            { time: 24, line: "Kami ay dumating nang salat sa yaman" },
+            { time: 29, line: "Hanap na dunong ay iyong alay" },
+            { time: 35.5, line: "Ang layunin mong makatao" },
+            { time: 41.5, line: "Dinarangal ang Pilipino" },
+            { time: 47.5, line: "Ang iyong aral, diwa, adhikang taglay" },
+            { time: 53, line: "PUP, aming gabay" },
+            { time: 56, line: "Paaralang dakila" },
+            { time: 62, line: "PUP, pinagpala" },
+            { time: 68.5, line: "Gagamitin ang karunungan" },
+            { time: 74, line: "Mula sa iyo, para sa bayan" },
+            { time: 80, line: "Ang iyong aral, diwa, adhikang taglay" },
+            { time: 86, line: "PUP, aming gabay" },
+            { time: 89, line: "Paaralang dakila" },
+            { time: 95, line: "PUP, pinagpala" },
+            { time: 104, line: "..." },
+        ];
+
+        lyrics.forEach((lyric, index) => {
+            const div = document.createElement('div');
+            div.textContent = lyric.line;
+            div.dataset.time = lyric.time;
+            div.id = 'lyric-' + index;
+            lyricsContainer.appendChild(div);
+        });
+
+        let currentActive = null;
+        
+        hymn.addEventListener('timeupdate', () => {
+            const currentTime = hymn.currentTime;
+            let activeIndex = 0;
+            for (let i = 0; i < lyrics.length; i++) {
+                if (currentTime >= lyrics[i].time) {
+                    activeIndex = i;
+                } else {
+                    break;
+                }
+            }
+            if (currentActive !== activeIndex) {
+                if (currentActive !== null) {
+                    document.getElementById('lyric-' + currentActive).classList.remove('active-lyric');
+                }
+                const activeLyricElement = document.getElementById('lyric-' + activeIndex);
+                activeLyricElement.classList.add('active-lyric');
+                activeLyricElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                currentActive = activeIndex;
+            }
+        });
+    </script>
+</body>
+</html>
